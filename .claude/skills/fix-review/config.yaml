@@ -10,10 +10,11 @@ reviewers:
   # 2026-09-17: glm-5.1 and deepseek-v4-flash:0731 retire on Ollama Cloud
   # 2026-09-25 (forced). Swapped to Ollama's named 1:1 replacements:
   # glm-5.3, deepseek-v4.1-flash.
+  # 2026-12-24: kimi-k2.6 retires 2027-01-07; round_3 -> mimo-v2.6-flash (canon choice).
   ollama:
     round_1: { model: glm-5.3:cloud }
     round_2: { model: deepseek-v4.1-flash:cloud }
-    round_3: { model: kimi-k2.6:cloud }
+    round_3: { model: mimo-v2.6-flash:cloud }
 
   # Tier 2 — external agent CLIs (own free-tier subscriptions/logins,
   # entirely independent of Ollama's quota). Tried in this order per round;
@@ -60,7 +61,7 @@ telemetry_file: .claude/skills/fix-review/telemetry.jsonl
 pricing:
   "glm-5.3:cloud":             { input: 0.00, output: 0.00 }
   "deepseek-v4.1-flash:cloud": { input: 0.00, output: 0.00 }
-  "kimi-k2.6:cloud":         { input: 0.00, output: 0.00 }
+  "mimo-v2.6-flash:cloud":         { input: 0.00, output: 0.00 }
   "granite3.3:8b":      { input: 0.00, output: 0.00 }
   "qwen2.5-coder:7b":   { input: 0.00, output: 0.00 }
   "gemma4:31b":         { input: 0.00, output: 0.00 }
