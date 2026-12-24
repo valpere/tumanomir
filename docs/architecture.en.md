@@ -180,8 +180,7 @@ internal/calibrate/     corpus-based Spearman correlation + median split for `ca
 `internal/instrument` is the only package allowed to make network calls
 (`internal/nonetwork_test.go` runtime-verifies that `internal/metrics`,
 `internal/spec`, `internal/config`, `internal/calibrate`, and `internal/samples`
-don't violate
-this — REQ-CHK-05/REQ-CAL-05).
+don't violate this — REQ-CHK-05/REQ-CAL-05).
 
 Report rendering has been extracted into `internal/report`
 (`RenderCheck`/`RenderMeasure`, issue #82): the package depends only on
