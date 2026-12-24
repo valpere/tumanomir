@@ -95,11 +95,16 @@ tumanomir version                       # print version and exit
 --num-predict    int     required: max generated tokens; must exceed natural output length
 --think          bool    enable reasoning-model think mode (default false)
 --d-pair-max     float   gate: max 1 − mean pairwise AST similarity (default 0.30)
---decls          bool    measure only; opt-in: per-declaration agreement report
-                          (diagnostic, no metric or gate; REQ-MSR-12)
 --timeout        duration per-request timeout against the backend, e.g. 10m
                           (default 5m); raise for slow/CPU-bound local models
                           (REQ-MSR-10)
+--keep-samples   string  opt-in: save the generated Go blocks, discards/timeouts
+                          and instrument.json into a fresh subdirectory of this
+                          dir (path goes to stderr; keep_samples: in
+                          .tumanomir.yaml; --keep-samples= disables;
+                          REQ-MSR-11)
+--decls          bool    measure only; opt-in: per-declaration agreement report
+                          (diagnostic, no metric or gate; REQ-MSR-12)
 
 # gate only
 --explain        bool    on non-zero exit, print which layer(s) failed and
@@ -168,12 +173,14 @@ internal/metrics/       K_drift (traceability linter), D_const (lexical scanner)
 internal/dispersion/    AST features, cosine, single-linkage, entropy, D_pair; Decls — diagnostic per-declaration agreement (REQ-MSR-12)
 internal/instrument/    Generator interface, Ollama backend, PromptV1 + fence extractor
 internal/report/        renders CheckResult/MeasureResult/Report into a TTY report (REQ-OUT-01)
+internal/samples/       --keep-samples writer: NN.go, discard/timeout, instrument.json (REQ-MSR-11)
 internal/calibrate/     corpus-based Spearman correlation + median split for `calibrate` (REQ-CAL-01..05)
 ```
 
 `internal/instrument` is the only package allowed to make network calls
 (`internal/nonetwork_test.go` runtime-verifies that `internal/metrics`,
-`internal/spec`, `internal/config`, and `internal/calibrate` don't violate
+`internal/spec`, `internal/config`, `internal/calibrate`, and `internal/samples`
+don't violate
 this — REQ-CHK-05/REQ-CAL-05).
 
 Report rendering has been extracted into `internal/report`
