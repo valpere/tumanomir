@@ -185,9 +185,9 @@ reliably handle three concurrent large-model calls without timing out.
 OpenAI-compatible endpoint — this project never uses that one) takes `think`
 as a top-level request field, not inside `options`. The shared
 `chat_payload_system` helper doesn't set it (documented no-op for Ollama), so
-reasoning-capable cloud models (`deepseek-v4.1-flash`, `mimo-v2.6-flash`) can burn
+reasoning-capable cloud models can burn
 their entire token budget on hidden thinking and return empty content on
-large diffs — confirmed on PR #88 and #89. Step 3 builds the payload directly
+large diffs — confirmed on PR #88 and #89 with an earlier model roster. Step 3 builds the payload directly
 with `think:false` and a capped `num_predict` for every round by default
 (see `ollama_review_payload` below) instead of relying on retries after the
 fact.
