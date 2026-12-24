@@ -33,8 +33,7 @@ Productization of the methodology from the article "Source of the Unknown".
    why. Everything a reviewer or external agent needs lives in the
    repository (`/home/val/wrk/projects/tumanomir/tumanomir`) — `../context/`
    is no longer referenced; the review surface is limited to the repo.
-3. Current code state — a spike of the deterministic core plus a port of
-   the dispersion experiment; check it against requirements — a mismatch
+3. Check the code against requirements — a mismatch
    is a bug, either in the code or in the requirements (update requirements
    first).
 
@@ -62,16 +61,7 @@ Productization of the methodology from the article "Source of the Unknown".
 
 The binary is built into `bin/` via `make build`, not `go build`/`go run` directly.
 
-```bash
-make           # = make help: list targets
-make build     # -> bin/tumanomir
-make install   # -> $GOBIN/tumanomir (or $GOPATH/bin), on $PATH
-make vet
-make test
-make dogfood   # bin/tumanomir check docs/requirements.md — dogfood smoke test
-make lint      # golangci-lint run (requires golangci-lint installed)
-make ci        # build + vet + test + lint + dogfood, all together
-```
+Run `make help` for the list of targets.
 
 `make ci` does not include `govulncheck` — that runs on a separate schedule
 (`.github/workflows/security.yml`, weekly cron + push/PR), not as part of
@@ -91,14 +81,3 @@ the local Makefile surface.
   repo, then route spec/methodology/code changes through `/backlog` →
   tech-lead → issue → `/deliver`; `.claude/` tooling fixes go issue → branch → PR.
   Delete a handoff file once its items are done or rejected.
-- Reference data for dispersion tests: generated files from the article's
-  experiment — `docs/investigation/_sanity/out*/` (120 files, now in-repo;
-  the `_` prefix keeps `go build ./...`/`go vet ./...` from treating them
-  as Go packages). Real reference numbers are in
-  `docs/investigation/_sanity/README.md`. That's the full archival corpus;
-  `internal/dispersion/testdata/` is the actual fixture location for
-  future `internal/dispersion` tests (Go's `testdata/` convention,
-  auto-excluded from the build): a "sharp" subset from both instruments,
-  with its own README and reference numbers.
-  The original article is `docs/investigation/SourceOfTheUnknown.md`; the
-  11 external review reports are in `docs/investigation/reports/`.
