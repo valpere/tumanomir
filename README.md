@@ -39,8 +39,8 @@ bin/tumanomir check docs/requirements.md
 ```
 
 ```
-  K_drift:  0.00  [ok]     (threshold 0.20, 0/30 requirements untraced)
-  D_const:  0.03  [warn]   (threshold 0.35, 95 markers / 3161 prose tokens)
+  K_drift:  0.00  [ok]     (threshold 0.20, 0/36 requirements untraced)
+  D_const:  0.02  [warn]   (threshold 0.35, 107 markers / 4761 prose tokens)
   D_pair:   —     (stochastic layer: run `tumanomir measure` with an instrument)
 ```
 
